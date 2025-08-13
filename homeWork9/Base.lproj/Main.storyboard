@@ -1,24 +1,640 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-controller">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22685"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Navigation Controller-->
+        <scene sceneID="nav-scene">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="nav-controller" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="nav-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="main-menu" kind="relationship" relationship="rootViewController" id="root-segue"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="nav-first-responder" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-668" y="4"/>
+        </scene>
+        <!--主選單-->
+        <scene sceneID="main-menu-scene">
+            <objects>
+                <viewController id="main-menu" customClass="MainMenuViewController" customModule="homeWork9" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="main-menu-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="main-stack">
+                                <rect key="frame" x="46.666666666666657" y="200" width="300" height="200"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="blackjack-btn">
+                                        <rect key="frame" x="0.0" y="0.0" width="300" height="85"/>
+                                        <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="20" maxX="0.0" maxY="20"/>
+                                        <state key="normal" title="21點撲克牌">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value">20</real>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="blackjackButtonTapped:" destination="main-menu" eventType="touchUpInside" id="blackjack-action"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rps-btn">
+                                        <rect key="frame" x="0.0" y="115" width="300" height="85"/>
+                                        <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="20" maxX="0.0" maxY="20"/>
+                                        <state key="normal" title="剪刀石頭布">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value">20</real>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="rockPaperScissorsButtonTapped:" destination="main-menu" eventType="touchUpInside" id="rps-action"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="300" id="stack-width"/>
+                                    <constraint firstAttribute="height" constant="200" id="stack-height"/>
+                                </constraints>
+                            </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🏆 籌碼排行榜" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="leaderboard-title">
+                                <rect key="frame" x="46.666666666666657" y="430" width="300" height="24"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                <color key="textColor" systemColor="systemBlueColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="leaderboard-table">
+                                <rect key="frame" x="46.666666666666657" y="464" width="300" height="300"/>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="300" id="table-height"/>
+                                </constraints>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="main-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="main-stack" firstAttribute="centerX" secondItem="main-menu-view" secondAttribute="centerX" id="stack-center-x"/>
+                            <constraint firstItem="main-stack" firstAttribute="top" secondItem="main-safe-area" secondAttribute="top" constant="41" id="stack-top"/>
+                            <constraint firstItem="leaderboard-title" firstAttribute="centerX" secondItem="main-menu-view" secondAttribute="centerX" id="leaderboard-title-center-x"/>
+                            <constraint firstItem="leaderboard-title" firstAttribute="top" secondItem="main-stack" secondAttribute="bottom" constant="30" id="leaderboard-title-top"/>
+                            <constraint firstItem="leaderboard-title" firstAttribute="width" constant="300" id="leaderboard-title-width"/>
+                            <constraint firstItem="leaderboard-table" firstAttribute="centerX" secondItem="main-menu-view" secondAttribute="centerX" id="leaderboard-table-center-x"/>
+                            <constraint firstItem="leaderboard-table" firstAttribute="top" secondItem="leaderboard-title" secondAttribute="bottom" constant="10" id="leaderboard-table-top"/>
+                            <constraint firstItem="leaderboard-table" firstAttribute="width" constant="300" id="leaderboard-table-width"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="主選單" id="main-nav-item"/>
+                    <connections>
+                        <outlet property="leaderboardTableView" destination="leaderboard-table" id="leaderboard-table-outlet"/>
+                        <outlet property="leaderboardTitleLabel" destination="leaderboard-title" id="leaderboard-title-outlet"/>
+                        <segue destination="player-selection" kind="show" identifier="showBlackjack" id="blackjack-segue"/>
+                        <segue destination="rps-controller" kind="show" identifier="showRockPaperScissors" id="rps-segue"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="main-first-responder" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="131" y="4"/>
+        </scene>
+        <!--選擇遊戲模式-->
+        <scene sceneID="player-selection-scene">
+            <objects>
+                <viewController id="player-selection" customClass="PlayerSelectionViewController" customModule="homeWork9" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="player-selection-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="選擇遊戲模式" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="player-title-label">
+                                <rect key="frame" x="16" y="179" width="361" height="29"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                <color key="textColor" systemColor="systemBlueColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="players-table">
+                                <rect key="frame" x="16" y="228" width="361" height="200"/>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="200" id="players-table-height"/>
+                                </constraints>
+                            </tableView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="add-player-btn">
+                                <rect key="frame" x="146.66666666666666" y="448" width="100" height="44"/>
+                                <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                <inset key="contentEdgeInsets" minX="0.0" minY="10" maxX="0.0" maxY="10"/>
+                                <state key="normal" title="新增玩家">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <real key="value">12</real>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="addPlayerTapped:" destination="player-selection" eventType="touchUpInside" id="add-player-action"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="請選擇玩家或新增玩家後開始遊戲" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="player-chips-label">
+                                <rect key="frame" x="16" y="512" width="361" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <color key="textColor" systemColor="secondaryLabelColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="casual-mode-btn">
+                                <rect key="frame" x="146.66666666666666" y="563" width="100" height="50"/>
+                                <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                <inset key="contentEdgeInsets" minX="0.0" minY="10" maxX="0.0" maxY="10"/>
+                                <state key="normal" title="休閒模式">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <real key="value">15</real>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="100" id="casual-mode-width"/>
+                                    <constraint firstAttribute="height" constant="50" id="casual-mode-height"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="casualModeTapped:" destination="player-selection" eventType="touchUpInside" id="casual-mode-action"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="player-selection-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="player-title-label" firstAttribute="top" secondItem="player-selection-safe-area" secondAttribute="top" constant="20" id="title-top"/>
+                            <constraint firstItem="player-title-label" firstAttribute="leading" secondItem="player-selection-safe-area" secondAttribute="leading" constant="16" id="title-leading"/>
+                            <constraint firstItem="player-selection-safe-area" firstAttribute="trailing" secondItem="player-title-label" secondAttribute="trailing" constant="16" id="title-trailing"/>
+                            <constraint firstItem="players-table" firstAttribute="top" secondItem="player-title-label" secondAttribute="bottom" constant="20" id="table-top"/>
+                            <constraint firstItem="players-table" firstAttribute="leading" secondItem="player-selection-safe-area" secondAttribute="leading" constant="16" id="table-leading"/>
+                            <constraint firstItem="player-selection-safe-area" firstAttribute="trailing" secondItem="players-table" secondAttribute="trailing" constant="16" id="table-trailing"/>
+                            <constraint firstItem="add-player-btn" firstAttribute="top" secondItem="players-table" secondAttribute="bottom" constant="20" id="add-btn-top"/>
+                            <constraint firstItem="add-player-btn" firstAttribute="centerX" secondItem="player-selection-view" secondAttribute="centerX" id="add-btn-center"/>
+                            <constraint firstItem="add-player-btn" firstAttribute="width" constant="100" id="add-btn-width"/>
+                            <constraint firstItem="player-chips-label" firstAttribute="top" secondItem="add-player-btn" secondAttribute="bottom" constant="20" id="chips-label-top"/>
+                            <constraint firstItem="player-chips-label" firstAttribute="leading" secondItem="player-selection-safe-area" secondAttribute="leading" constant="16" id="chips-label-leading"/>
+                            <constraint firstItem="player-selection-safe-area" firstAttribute="trailing" secondItem="player-chips-label" secondAttribute="trailing" constant="16" id="chips-label-trailing"/>
+                            <constraint firstItem="casual-mode-btn" firstAttribute="top" secondItem="player-chips-label" secondAttribute="bottom" constant="30" id="casual-btn-top"/>
+                            <constraint firstItem="casual-mode-btn" firstAttribute="centerX" secondItem="player-selection-view" secondAttribute="centerX" id="casual-btn-center"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="選擇遊戲模式" id="player-selection-nav-item"/>
+                    <connections>
+                        <outlet property="addPlayerButton" destination="add-player-btn" id="add-player-outlet"/>
+                        <outlet property="casualModeButton" destination="casual-mode-btn" id="casual-mode-outlet"/>
+                        <outlet property="playersTableView" destination="players-table" id="players-table-outlet"/>
+                        <outlet property="titleLabel" destination="player-title-label" id="player-title-outlet"/>
+                        <segue destination="BYZ-38-t0r" kind="show" identifier="showGameView" id="game-view-segue"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="player-selection-first-responder" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="600" y="4"/>
+        </scene>
+        <!--21點撲克牌-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="homeWork9" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="21點撲克牌遊戲" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3gS-4P-hq7">
+                                <rect key="frame" x="16" y="79" width="361" height="29"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2aZ-dv-Egb">
+                                <rect key="frame" x="16" y="128" width="361" height="140"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="莊家" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8vN-Jq-b8U">
+                                        <rect key="frame" x="16" y="10" width="34" height="21"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="分數: 0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9kR-7e-iHj">
+                                        <rect key="frame" x="296" y="10" width="49" height="17"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="haN-Dp-e7u">
+                                        <rect key="frame" x="16" y="41" width="329" height="89"/>
+                                        <viewLayoutGuide key="contentLayoutGuide" id="gB1-eZ-Krq"/>
+                                        <viewLayoutGuide key="frameLayoutGuide" id="PUO-9K-BHn"/>
+                                    </scrollView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <constraints>
+                                    <constraint firstItem="8vN-Jq-b8U" firstAttribute="leading" secondItem="2aZ-dv-Egb" secondAttribute="leading" constant="16" id="5nv-HV-TEB"/>
+                                    <constraint firstAttribute="trailing" secondItem="9kR-7e-iHj" secondAttribute="trailing" constant="16" id="6cg-kH-PpC"/>
+                                    <constraint firstAttribute="height" constant="140" id="FJr-x8-82P"/>
+                                    <constraint firstItem="8vN-Jq-b8U" firstAttribute="top" secondItem="2aZ-dv-Egb" secondAttribute="top" constant="10" id="Hf0-gH-o0Y"/>
+                                    <constraint firstAttribute="bottom" secondItem="haN-Dp-e7u" secondAttribute="bottom" constant="10" id="JLN-r9-bv9"/>
+                                    <constraint firstItem="haN-Dp-e7u" firstAttribute="leading" secondItem="2aZ-dv-Egb" secondAttribute="leading" constant="16" id="Kzd-3V-hCE"/>
+                                    <constraint firstItem="9kR-7e-iHj" firstAttribute="top" secondItem="2aZ-dv-Egb" secondAttribute="top" constant="10" id="POC-DK-6oZ"/>
+                                    <constraint firstAttribute="trailing" secondItem="haN-Dp-e7u" secondAttribute="trailing" constant="16" id="bYz-eG-oXs"/>
+                                    <constraint firstItem="haN-Dp-e7u" firstAttribute="top" secondItem="8vN-Jq-b8U" secondAttribute="bottom" constant="10" id="msm-9l-3wa"/>
+                                </constraints>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bJN-N4-pKe">
+                                <rect key="frame" x="16" y="288" width="361" height="140"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="玩家" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4TY-bD-R8q">
+                                        <rect key="frame" x="16" y="10" width="34" height="21"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="分數: 0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kTD-qh-wF9">
+                                        <rect key="frame" x="296" y="10" width="49" height="17"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d6G-z5-cHn">
+                                        <rect key="frame" x="16" y="41" width="329" height="89"/>
+                                        <viewLayoutGuide key="contentLayoutGuide" id="mVm-6R-Rjl"/>
+                                        <viewLayoutGuide key="frameLayoutGuide" id="kZ8-K5-9yH"/>
+                                    </scrollView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <constraints>
+                                    <constraint firstItem="d6G-z5-cHn" firstAttribute="leading" secondItem="bJN-N4-pKe" secondAttribute="leading" constant="16" id="4T4-tn-rKn"/>
+                                    <constraint firstItem="d6G-z5-cHn" firstAttribute="top" secondItem="4TY-bD-R8q" secondAttribute="bottom" constant="10" id="6kG-s7-d5m"/>
+                                    <constraint firstAttribute="trailing" secondItem="d6G-z5-cHn" secondAttribute="trailing" constant="16" id="Fnv-sU-xny"/>
+                                    <constraint firstItem="4TY-bD-R8q" firstAttribute="leading" secondItem="bJN-N4-pKe" secondAttribute="leading" constant="16" id="KgS-ub-Edz"/>
+                                    <constraint firstItem="kTD-qh-wF9" firstAttribute="top" secondItem="bJN-N4-pKe" secondAttribute="top" constant="10" id="MDf-f7-vw7"/>
+                                    <constraint firstAttribute="height" constant="140" id="UHs-vz-Qor"/>
+                                    <constraint firstItem="4TY-bD-R8q" firstAttribute="top" secondItem="bJN-N4-pKe" secondAttribute="top" constant="10" id="Ual-zg-qGD"/>
+                                    <constraint firstAttribute="bottom" secondItem="d6G-z5-cHn" secondAttribute="bottom" constant="10" id="VRh-nw-a76"/>
+                                    <constraint firstAttribute="trailing" secondItem="kTD-qh-wF9" secondAttribute="trailing" constant="16" id="jJx-3O-qfJ"/>
+                                </constraints>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="點擊「開始遊戲」來開始" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oIr-xN-nUr">
+                                <rect key="frame" x="16" y="458" width="361" height="80"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="80" id="P5W-KF-nz5"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="chip-selection-view">
+                                <rect key="frame" x="16" y="558" width="361" height="80"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="下注籌碼" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="chip-title-label">
+                                        <rect key="frame" x="8" y="8" width="345" height="21"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <color key="textColor" systemColor="systemBlueColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="chip-segment-control">
+                                        <rect key="frame" x="8" y="37" width="345" height="32"/>
+                                        <segments>
+                                            <segment title="10"/>
+                                            <segment title="20"/>
+                                            <segment title="50"/>
+                                            <segment title="100"/>
+                                        </segments>
+                                        <connections>
+                                            <action selector="chipAmountChanged:" destination="BYZ-38-t0r" eventType="valueChanged" id="chip-segment-action"/>
+                                        </connections>
+                                    </segmentedControl>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <constraints>
+                                    <constraint firstItem="chip-title-label" firstAttribute="top" secondItem="chip-selection-view" secondAttribute="top" constant="8" id="chip-title-top"/>
+                                    <constraint firstItem="chip-title-label" firstAttribute="leading" secondItem="chip-selection-view" secondAttribute="leading" constant="8" id="chip-title-leading"/>
+                                    <constraint firstAttribute="trailing" secondItem="chip-title-label" secondAttribute="trailing" constant="8" id="chip-title-trailing"/>
+                                    <constraint firstItem="chip-segment-control" firstAttribute="top" secondItem="chip-title-label" secondAttribute="bottom" constant="8" id="chip-segment-top"/>
+                                    <constraint firstItem="chip-segment-control" firstAttribute="leading" secondItem="chip-selection-view" secondAttribute="leading" constant="8" id="chip-segment-leading"/>
+                                    <constraint firstAttribute="trailing" secondItem="chip-segment-control" secondAttribute="trailing" constant="8" id="chip-segment-trailing"/>
+                                    <constraint firstAttribute="height" constant="80" id="chip-view-height"/>
+                                    <constraint firstAttribute="bottom" secondItem="chip-segment-control" secondAttribute="bottom" constant="12" id="chip-segment-bottom"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <real key="value">12</real>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="BIm-fk-zYH">
+                                <rect key="frame" x="16" y="526" width="361" height="50"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zO1-FW-zPd">
+                                        <rect key="frame" x="0.0" y="0.0" width="107" height="50"/>
+                                        <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="12" maxX="0.0" maxY="12"/>
+                                        <state key="normal" title="開始遊戲">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value">25</real>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="startGameTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="FhI-gR-bxD"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Q7J-dH-c0r">
+                                        <rect key="frame" x="127" y="0.0" width="107" height="50"/>
+                                        <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="12" maxX="0.0" maxY="12"/>
+                                        <state key="normal" title="要牌">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value">25</real>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="hitTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Hva-aH-L4D"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kS0-kj-6wz">
+                                        <rect key="frame" x="254" y="0.0" width="107" height="50"/>
+                                        <color key="backgroundColor" systemColor="systemOrangeColor"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <inset key="contentEdgeInsets" minX="0.0" minY="12" maxX="0.0" maxY="12"/>
+                                        <state key="normal" title="停牌">
+                                            <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value">25</real>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="standTapped:" destination="BYZ-38-t0r" eventType="touchUpInside" id="LhB-xM-EKe"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="AXt-fF-QQa"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="oIr-xN-nUr" firstAttribute="top" secondItem="bJN-N4-pKe" secondAttribute="bottom" constant="30" id="7pL-hJ-bG7"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="3gS-4P-hq7" secondAttribute="trailing" constant="16" id="9P5-Xr-C7a"/>
+                            <constraint firstItem="3gS-4P-hq7" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Dpw-7j-dcc"/>
+                            <constraint firstItem="oIr-xN-nUr" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="IrF-0d-K8v"/>
+                            <constraint firstItem="BIm-fk-zYH" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Mcx-Mf-afA"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="2aZ-dv-Egb" secondAttribute="trailing" constant="16" id="NWU-Jl-uKa"/>
+                            <constraint firstItem="2aZ-dv-Egb" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="Op9-wI-z5i"/>
+                            <constraint firstItem="bJN-N4-pKe" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="QNr-Sx-4Bp"/>
+                            <constraint firstItem="chip-selection-view" firstAttribute="top" secondItem="oIr-xN-nUr" secondAttribute="bottom" constant="20" id="chip-view-top"/>
+                            <constraint firstItem="chip-selection-view" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="chip-view-leading"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="chip-selection-view" secondAttribute="trailing" constant="16" id="chip-view-trailing"/>
+                            <constraint firstItem="BIm-fk-zYH" firstAttribute="top" secondItem="chip-selection-view" secondAttribute="bottom" constant="20" id="Qjy-mN-r8z"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="BIm-fk-zYH" secondAttribute="trailing" constant="16" id="RnM-c7-HlF"/>
+                            <constraint firstItem="3gS-4P-hq7" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="20" id="T1W-e0-SbP"/>
+                            <constraint firstItem="2aZ-dv-Egb" firstAttribute="top" secondItem="3gS-4P-hq7" secondAttribute="bottom" constant="20" id="YU2-3u-8GE"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="bJN-N4-pKe" secondAttribute="trailing" constant="16" id="c5x-8J-1Hg"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="oIr-xN-nUr" secondAttribute="trailing" constant="16" id="dFd-qz-Lad"/>
+                            <constraint firstItem="bJN-N4-pKe" firstAttribute="top" secondItem="2aZ-dv-Egb" secondAttribute="bottom" constant="20" id="nJX-qX-JNj"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="chipSelectionView" destination="chip-selection-view" id="chip-view-outlet"/>
+                        <outlet property="chipSegmentedControl" destination="chip-segment-control" id="chip-segment-outlet"/>
+                        <outlet property="dealerCardsScrollView" destination="haN-Dp-e7u" id="IWJ-FS-pOH"/>
+                        <outlet property="dealerScoreLabel" destination="9kR-7e-iHj" id="CAS-rO-bvR"/>
+                        <outlet property="hitButton" destination="Q7J-dH-c0r" id="qAm-uo-Zqd"/>
+                        <outlet property="messageLabel" destination="oIr-xN-nUr" id="GQu-Ey-KQb"/>
+                        <outlet property="playerCardsScrollView" destination="d6G-z5-cHn" id="xjU-Qx-XHa"/>
+                        <outlet property="playerScoreLabel" destination="kTD-qh-wF9" id="x3v-2r-kxG"/>
+                        <outlet property="standButton" destination="kS0-kj-6wz" id="f3Q-Gp-nN9"/>
+                        <outlet property="startButton" destination="zO1-FW-zPd" id="fOG-qy-L1z"/>
+                    </connections>
+                    <navigationItem key="navigationItem" title="21點撲克牌" id="blackjack-nav-item"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="1200" y="4"/>
+        </scene>
+        <!--剪刀石頭布-->
+        <scene sceneID="rps-scene">
+            <objects>
+                <viewController id="rps-controller" customClass="RockPaperScissorsViewController" customModule="homeWork9" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rps-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="玩家" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="player-title">
+                                <rect key="frame" x="16" y="179" width="170.66666666666666" height="24"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="電腦" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="computer-title">
+                                <rect key="frame" x="206.33333333333334" y="179" width="170.66666666666666" height="24"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="❓" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="player-choice">
+                                <rect key="frame" x="16" y="223" width="170.66666666666666" height="96"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="80"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="❓" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="computer-choice">
+                                <rect key="frame" x="206.33333333333334" y="223" width="170.66666666666666" height="96"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="80"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="選擇你的出拳！" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="result-label">
+                                <rect key="frame" x="16" y="349" width="361" height="29"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                <color key="textColor" systemColor="systemBlueColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="玩家: 0 - 電腦: 0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="score-label">
+                                <rect key="frame" x="16" y="398" width="361" height="24"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="choice-stack">
+                                <rect key="frame" x="16" y="462" width="361" height="80"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rock-btn">
+                                        <rect key="frame" x="0.0" y="0.0" width="107" height="80"/>
+                                        <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="40"/>
+                                        <state key="normal" title="✊">
+                                            <color key="titleColor" systemColor="labelColor"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value">25</real>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="choiceTapped:" destination="rps-controller" eventType="touchUpInside" id="rock-action"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="paper-btn">
+                                        <rect key="frame" x="127" y="0.0" width="107" height="80"/>
+                                        <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="40"/>
+                                        <state key="normal" title="✋">
+                                            <color key="titleColor" systemColor="labelColor"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value">25</real>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="choiceTapped:" destination="rps-controller" eventType="touchUpInside" id="paper-action"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="scissors-btn">
+                                        <rect key="frame" x="254" y="0.0" width="107" height="80"/>
+                                        <color key="backgroundColor" systemColor="systemGray5Color"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="40"/>
+                                        <state key="normal" title="✌️">
+                                            <color key="titleColor" systemColor="labelColor"/>
+                                        </state>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                <real key="value">25</real>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                        <connections>
+                                            <action selector="choiceTapped:" destination="rps-controller" eventType="touchUpInside" id="scissors-action"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="80" id="choice-height"/>
+                                </constraints>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="reset-btn">
+                                <rect key="frame" x="146.66666666666666" y="572" width="100" height="50"/>
+                                <color key="backgroundColor" systemColor="systemRedColor"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                <inset key="contentEdgeInsets" minX="0.0" minY="10" maxX="0.0" maxY="10"/>
+                                <state key="normal" title="重置分數">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                </state>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <real key="value">15</real>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="resetScoreTapped:" destination="rps-controller" eventType="touchUpInside" id="reset-action"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="rps-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="player-title" firstAttribute="top" secondItem="rps-safe-area" secondAttribute="top" constant="20" id="player-title-top"/>
+                            <constraint firstItem="player-title" firstAttribute="leading" secondItem="rps-safe-area" secondAttribute="leading" constant="16" id="player-title-leading"/>
+                            <constraint firstItem="computer-title" firstAttribute="top" secondItem="rps-safe-area" secondAttribute="top" constant="20" id="computer-title-top"/>
+                            <constraint firstItem="rps-safe-area" firstAttribute="trailing" secondItem="computer-title" secondAttribute="trailing" constant="16" id="computer-title-trailing"/>
+                            <constraint firstItem="player-title" firstAttribute="width" secondItem="computer-title" secondAttribute="width" id="title-width-equal"/>
+                            <constraint firstItem="computer-title" firstAttribute="leading" secondItem="player-title" secondAttribute="trailing" constant="20" id="title-spacing"/>
+                            <constraint firstItem="player-choice" firstAttribute="top" secondItem="player-title" secondAttribute="bottom" constant="20" id="player-choice-top"/>
+                            <constraint firstItem="player-choice" firstAttribute="leading" secondItem="player-title" secondAttribute="leading" id="player-choice-leading"/>
+                            <constraint firstItem="player-choice" firstAttribute="trailing" secondItem="player-title" secondAttribute="trailing" id="player-choice-trailing"/>
+                            <constraint firstItem="computer-choice" firstAttribute="top" secondItem="computer-title" secondAttribute="bottom" constant="20" id="computer-choice-top"/>
+                            <constraint firstItem="computer-choice" firstAttribute="leading" secondItem="computer-title" secondAttribute="leading" id="computer-choice-leading"/>
+                            <constraint firstItem="computer-choice" firstAttribute="trailing" secondItem="computer-title" secondAttribute="trailing" id="computer-choice-trailing"/>
+                            <constraint firstItem="result-label" firstAttribute="top" secondItem="player-choice" secondAttribute="bottom" constant="30" id="result-top"/>
+                            <constraint firstItem="result-label" firstAttribute="leading" secondItem="rps-safe-area" secondAttribute="leading" constant="16" id="result-leading"/>
+                            <constraint firstItem="rps-safe-area" firstAttribute="trailing" secondItem="result-label" secondAttribute="trailing" constant="16" id="result-trailing"/>
+                            <constraint firstItem="score-label" firstAttribute="top" secondItem="result-label" secondAttribute="bottom" constant="20" id="score-top"/>
+                            <constraint firstItem="score-label" firstAttribute="leading" secondItem="result-label" secondAttribute="leading" id="score-leading"/>
+                            <constraint firstItem="score-label" firstAttribute="trailing" secondItem="result-label" secondAttribute="trailing" id="score-trailing"/>
+                            <constraint firstItem="choice-stack" firstAttribute="top" secondItem="score-label" secondAttribute="bottom" constant="40" id="choice-stack-top"/>
+                            <constraint firstItem="choice-stack" firstAttribute="leading" secondItem="rps-safe-area" secondAttribute="leading" constant="16" id="choice-stack-leading"/>
+                            <constraint firstItem="rps-safe-area" firstAttribute="trailing" secondItem="choice-stack" secondAttribute="trailing" constant="16" id="choice-stack-trailing"/>
+                            <constraint firstItem="reset-btn" firstAttribute="top" secondItem="choice-stack" secondAttribute="bottom" constant="30" id="reset-top"/>
+                            <constraint firstItem="reset-btn" firstAttribute="centerX" secondItem="rps-view" secondAttribute="centerX" id="reset-center"/>
+                            <constraint firstItem="reset-btn" firstAttribute="width" constant="100" id="reset-width"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="剪刀石頭布" id="rps-nav-item"/>
+                    <connections>
+                        <outlet property="computerChoiceLabel" destination="computer-choice" id="computer-choice-outlet"/>
+                        <outlet property="paperButton" destination="paper-btn" id="paper-outlet"/>
+                        <outlet property="playerChoiceLabel" destination="player-choice" id="player-choice-outlet"/>
+                        <outlet property="resultLabel" destination="result-label" id="result-outlet"/>
+                        <outlet property="rockButton" destination="rock-btn" id="rock-outlet"/>
+                        <outlet property="scissorsButton" destination="scissors-btn" id="scissors-outlet"/>
+                        <outlet property="scoreLabel" destination="score-label" id="score-outlet"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rps-first-responder" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="930" y="678"/>
         </scene>
     </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGray6Color">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.58431372549019611" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray5Color">
+            <color red="0.89803921568627454" green="0.89803921568627454" blue="0.91764705882352937" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254901960785" blue="0.18823529411764706" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
 </document>
